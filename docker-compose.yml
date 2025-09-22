@@ -1,0 +1,54 @@
+services:
+
+  # mongo:
+  #   image: mongo:7.0
+  #   container_name: mongodb
+  #   restart: always
+  #   ports:
+  #     - "27017:27017"
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: admin
+  #     MONGO_INITDB_ROOT_PASSWORD: secret
+  #   volumes:
+  #     - mongo_data:/data/db
+  # Backend API Service - 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: country-explorer-backend
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      NODE_ENV: development
+      MONGODB_URI: mongodb://localhost:27017/countries
+      PORT: 5001
+      USE_API: true
+    networks:
+      - country-explorer-network
+
+  # Frontend Web Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: country-explorer-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      REACT_APP_API_BASE_URL: http://localhost:5001/api
+    depends_on:
+      - backend
+    networks:
+      - country-explorer-network
+
+networks:
+  country-explorer-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local

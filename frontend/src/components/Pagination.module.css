@@ -1,0 +1,136 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.pageButton {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #dee2e6;
+  background: white;
+  color: #007bff;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pageButton:hover:not(.disabled) {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.pageButton.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.pageButton.disabled {
+  color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pageInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.ellipsis {
+  padding: 0.5rem;
+  color: #6c757d;
+  user-select: none;
+}
+
+.jumpToPage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+}
+
+.jumpInput {
+  width: 60px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.jumpButton {
+  padding: 0.25rem 0.5rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.jumpButton:hover {
+  background: #0056b3;
+}
+
+.jumpButton:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    gap: 0.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .pageButton {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    min-width: 36px;
+  }
+
+  .pageInfo {
+    margin: 0 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .jumpToPage {
+    margin-left: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .jumpInput {
+    width: 50px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pageInfo {
+    order: -1;
+    margin: 0;
+  }
+
+  .jumpToPage {
+    margin: 0;
+  }
+}
